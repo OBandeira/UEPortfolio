@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Community-Inspired Food Safety Metric — Olinda Bandeira</title>
+  <meta name="description" content="A Complaint-to-Violation Ratio (CVR) that shows where food safety risk is not matched by civic reporting along Boston's Blue Hill Avenue corridor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Olinda Bandeira — home">
+        <span class="sq" aria-hidden="true"></span>
+        <span class="name">Olinda Bandeira</span>
+        <span class="slash">/</span>
+        <span class="role">Urban Informatics</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#about">About Me</a></li>
+        <li><a href="index.html#resume">Resume</a></li>
+        <li><a class="active" href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#awards">Awards</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="phero">
+      <div class="wrap">
+        <a class="back" href="index.html#projects">&larr; All projects</a>
+        <p class="eyebrow"><span class="sq" aria-hidden="true"></span>Data Analyst &amp; Urban Researcher</p>
+        <h1>Community-Inspired Food Safety Metric</h1>
+        <p class="lede">Where food safety risk is high but residents are not reporting it, who is being heard? I built a Complaint-to-Violation Ratio to find those gaps along Boston's Blue Hill Avenue corridor.</p>
+        <ul class="meta">
+          <li>R &amp; RStudio</li>
+          <li>Boston inspections (REI)</li>
+          <li>311 complaints</li>
+          <li>American Community Survey</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap showcase">
+      <figure>
+        <a class="shot" href="assets/map.png" target="_blank" rel="noopener"><img src="assets/map.png" alt="Interactive map of average severe food safety violations by Boston neighborhood, with the Blue Hill Avenue / Roxbury corridor highlighted" /></a>
+        <figcaption><strong>Average severe violations by neighborhood.</strong> The Blue Hill Avenue / Roxbury corridor is outlined in cyan.</figcaption>
+      </figure>
+      <div class="stats">
+        <div class="stat"><span class="num">3</span><span class="lab">datasets linked at the neighborhood level</span></div>
+        <div class="stat"><span class="num">0.82</span><span class="lab">citywide correlation between severe violations and 311 complaints</span></div>
+        <div class="stat"><span class="num">2016+</span><span class="lab">inspection and complaint records analyzed</span></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>The question</h2>
+        <div class="copy">
+          <p>Street-level conversations along Blue Hill Avenue raised a doubt: do all residents have an equal chance to report an environmental health concern? Unfamiliarity with city systems, language barriers and trust can all keep a complaint from ever being filed, even when conditions are poor.</p>
+          <p>City enforcement leans on complaints. If some neighborhoods report less, hazards there may last longer before anyone acts. The project asks whether risk and reporting move together, and where they do not.</p>
+        </div>
+      </section>
+
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>How I built the metric</h2>
+        <div class="cols">
+          <div class="card"><h3>1. Measure risk</h3><p>Pulled the most severe violations from Boston's Food Establishment Inspection data and averaged them by Neighborhood Statistical Area (NSA), so one inspection cannot inflate a neighborhood.</p></div>
+          <div class="card"><h3>2. Measure reporting</h3><p>Counted 311 "Unsanitary Conditions – Food" complaints for each NSA over the same period.</p></div>
+          <div class="card"><h3>3. Add context</h3><p>Joined income, education and building age from the American Community Survey to describe structural barriers, not personal ones.</p></div>
+        </div>
+        <p class="callout">CVR = food-related 311 complaints &divide; severe food safety violations</p>
+        <div class="copy"><p>A low CVR flags a neighborhood where documented risk is not matched by civic reporting.</p></div>
+      </section>
+
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>What the data shows</h2>
+        <ol class="findings">
+          <li><b>Reporting rises with risk citywide.</b> Neighborhoods with more severe violations also file more complaints. This contradicted my first expectation, and it is driven partly by a few large commercial districts.</li>
+          <li><b>Blue Hill / Roxbury behaves differently.</b> Its neighborhoods sit at much lower violation and complaint counts, and their trend line is steeper than the rest of the city.</li>
+          <li><b>Education and income shape who reports.</b> Neighborhoods with more bachelor's degrees and higher incomes had higher CVRs. Lower-income areas filed fewer complaints even where risks were present.</li>
+          <li><b>Older buildings carry more risk.</b> Severe violations were more common where the building stock is older, matching what I saw during fieldwork.</li>
+        </ol>
+        <div class="gallery">
+          <figure>
+            <a class="shot" href="assets/projects/foodsafety-scatter.png" target="_blank" rel="noopener"><img src="assets/projects/foodsafety-scatter.png" alt="Scatter plot of severe violations against food complaints, with the Blue Hill and Roxbury corridor highlighted in red" loading="lazy" /></a>
+            <figcaption><strong>Risk vs. reporting.</strong> Blue Hill / Roxbury (red) forms its own cluster.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/projects/foodsafety-cvr-map.png" target="_blank" rel="noopener"><img src="assets/projects/foodsafety-cvr-map.png" alt="Map of the Complaint-to-Violation Ratio by Boston neighborhood" loading="lazy" /></a>
+            <figcaption><strong>CVR by neighborhood.</strong> Lower values mean high risk with lower community reporting.</figcaption>
+          </figure>
+          <figure class="wide">
+            <a class="shot" href="assets/projects/foodsafety-correlations.png" target="_blank" rel="noopener"><img src="assets/projects/foodsafety-correlations.png" alt="Correlation matrix of severe violations, complaints, inspections and CVR" loading="lazy" /></a>
+            <figcaption><strong>How the measures relate.</strong> Violations track complaints (r = 0.82) and inspection volume (r = 0.98).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>Why it matters</h2>
+        <div class="copy">
+          <p>A lack of complaints does not mean a neighborhood is safer. More often it reflects barriers to using civic systems: language, digital access, trust, or simply knowing how to report. The Blue Hill / Roxbury difference was not statistically significant, likely because the corridor has few neighborhoods, but it fits the regression results and what I saw on the ground.</p>
+        </div>
+        <div class="cols">
+          <div class="card"><h3>Outreach &amp; education</h3><p>Workshops, multilingual flyers, window signage and trusted community partners to build reporting confidence.</p></div>
+          <div class="card"><h3>Feedback loops</h3><p>Public dashboards showing inspections, follow-ups and outcomes, so residents see that reporting leads to change.</p></div>
+          <div class="card"><h3>Keep the indicator</h3><p>Track risk-versus-reporting gaps like CVR so neighborhoods can advocate for resources.</p></div>
+        </div>
+        <div class="copy"><p><b>Limits:</b> complaints cannot measure willingness or awareness, demographics describe neighborhoods and not individuals, the data sources do not align perfectly in time, and inspections only capture observed violations.</p></div>
+      </section>
+
+      <aside class="deeper">
+        <div>
+          <h2>Read the full analysis</h2>
+          <p>The complete R Markdown report includes the data dictionary, annotated code, regression models and references.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="assets/Final-project.html" download>Download the full report</a>
+          <a class="btn btn-outline" href="assets/Final-project.html" target="_blank" rel="noopener">Open in browser</a>
+        </div>
+      </aside>
+
+      <nav class="pnav" aria-label="More projects">
+        <a class="prev" href="index.html#projects"><small>&larr; Back to</small><span>All projects</span></a>
+        <a class="next" href="project-coffee-mapping.html"><small>Next project &rarr;</small><span>Coffee Shop Competitive Mapping</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <small>&copy; <span id="year">2026</span> Olinda Bandeira</small>
+      <small><a href="#top">Back to top</a></small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    var toggle = document.getElementById("navToggle"), links = document.getElementById("navLinks");
+    toggle.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  </script>
+</body>
+</html>

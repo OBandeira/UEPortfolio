@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flood Risk &amp; Socioeconomic Vulnerability — Olinda Bandeira</title>
+  <meta name="description" content="A GIS analysis of where Boston's flood risk overlaps with low-income communities, and what policy should do about it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Olinda Bandeira — home">
+        <span class="sq" aria-hidden="true"></span>
+        <span class="name">Olinda Bandeira</span>
+        <span class="slash">/</span>
+        <span class="role">Urban Informatics</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#about">About Me</a></li>
+        <li><a href="index.html#resume">Resume</a></li>
+        <li><a class="active" href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#awards">Awards</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="phero">
+      <div class="wrap">
+        <a class="back" href="index.html#projects">&larr; All projects</a>
+        <p class="eyebrow"><span class="sq" aria-hidden="true"></span>GIS Analyst &amp; Policy Researcher</p>
+        <h1>Flood Risk &amp; Socioeconomic Vulnerability</h1>
+        <p class="lede">Rising seas will not hit every Boston neighborhood equally. I overlaid flood scenarios with income and affordable housing to show where climate risk and economic vulnerability stack up.</p>
+        <ul class="meta">
+          <li>ArcGIS Pro</li>
+          <li>NOAA sea level rise</li>
+          <li>ACS income</li>
+          <li>Low-income housing (LIHTC)</li>
+          <li>Kernel density</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap showcase">
+      <figure>
+        <a class="shot" href="assets/flood.png" target="_blank" rel="noopener"><img src="assets/flood.png" alt="Two maps of Boston showing flood extent at 0 feet and at 10 feet of sea level rise over income and low-income housing" /></a>
+        <figcaption><strong>From 0 ft to 10 ft of sea level rise.</strong> Flooded areas (red) expand across neighborhoods that also hold low-income housing (dots).</figcaption>
+      </figure>
+      <div class="stats">
+        <div class="stat"><span class="num">0–10 ft</span><span class="lab">sea level rise scenarios compared</span></div>
+        <div class="stat"><span class="num">3</span><span class="lab">data layers: flood zones, tract income, low-income housing</span></div>
+        <div class="stat"><span class="num">4</span><span class="lab">maps, from intermediate steps to the final overlay</span></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>The question</h2>
+        <div class="copy">
+          <p>Climate change is raising coastal flood risk in Boston, and communities with fewer resources are the hardest to recover from it. Which parts of the city are both most exposed to flooding and home to low-income residents?</p>
+          <p>Answering that supports resilience policy that puts money and infrastructure where the need is greatest, instead of spreading it evenly.</p>
+        </div>
+      </section>
+
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>How I built it</h2>
+        <div class="cols">
+          <div class="card"><h3>Data</h3><ul><li>NOAA sea level rise layers from MassGIS (0 to 10 ft)</li><li>American Community Survey income by census tract</li><li>Low-income housing properties as points</li></ul></div>
+          <div class="card"><h3>Methods</h3><ul><li>Clipped national housing data to Boston / Suffolk County</li><li>Income mapped in natural-breaks (Jenks) classes</li><li>Spatial overlay of flood zones with income and housing</li></ul></div>
+          <div class="card"><h3>Final step</h3><p>A kernel density surface of low-income housing, laid over the 10 ft flood zone, to show where vulnerable housing clusters inside the risk area.</p></div>
+        </div>
+      </section>
+
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>What the maps show</h2>
+        <ol class="findings">
+          <li><b>Lower-income tracts are concentrated.</b> Roxbury, Mattapan and East Boston show the lowest median incomes.</li>
+          <li><b>Flood risk is highest at the waterfront.</b> East Boston, South Boston and the Seaport stand out even in the 0 ft scenario.</li>
+          <li><b>Risk and vulnerability overlap.</b> East Boston is both a high flood-risk zone and home to substantial low-income housing.</li>
+          <li><b>The worst case compounds the problem.</b> At 10 ft, low-income housing clusters strongly inside flood-prone zones.</li>
+        </ol>
+        <div class="gallery">
+          <figure>
+            <a class="shot" href="assets/projects/flood-income-housing.jpg" target="_blank" rel="noopener"><img src="assets/projects/flood-income-housing.jpg" alt="Map of median income by census tract in Boston with low-income housing points" loading="lazy" /></a>
+            <figcaption><strong>Map 1.</strong> Income by census tract with low-income housing.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/projects/flood-sea-levels.jpg" target="_blank" rel="noopener"><img src="assets/projects/flood-sea-levels.jpg" alt="Map of sea level inundation at 0 feet and 10 feet around Boston" loading="lazy" /></a>
+            <figcaption><strong>Map 2.</strong> Sea level inundation at 0 ft and 10 ft.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/projects/flood-overlay.jpg" target="_blank" rel="noopener"><img src="assets/projects/flood-overlay.jpg" alt="Map overlaying flood zones with low-income housing points" loading="lazy" /></a>
+            <figcaption><strong>Map 3.</strong> Flood zones overlaid with low-income housing.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/projects/flood-density.jpg" target="_blank" rel="noopener"><img src="assets/projects/flood-density.jpg" alt="Map of low-income housing density overlapping the 10 foot flood zone" loading="lazy" /></a>
+            <figcaption><strong>Map 4.</strong> Density of low-income housing inside the 10 ft flood zone.</figcaption>
+          </figure>
+        </div>
+        <p class="callout">Climate risk is not distributed equally. Low-income communities face compounded threats, most of all in the 10 ft worst case.</p>
+      </section>
+
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>Policy recommendations</h2>
+        <div class="cols">
+          <div class="card"><h3>Build resilience where it is needed</h3><p>Target sea walls, pumps and green buffers in high-risk, low-income areas.</p></div>
+          <div class="card"><h3>Plan with climate in mind</h3><p>Bring climate risk assessments into housing and zoning decisions, and fund emergency preparedness and recovery in vulnerable areas.</p></div>
+          <div class="card"><h3>Involve residents</h3><p>Plan with the communities affected so solutions fit local needs.</p></div>
+        </div>
+        <div class="copy"><p><b>Limits:</b> flood projections are future scenarios while income data reflects past conditions, the maps show scale and not exact locations, and the analysis leaves out health and housing quality. Next steps are to refresh the data, add those indicators and validate the findings with community partners.</p></div>
+      </section>
+
+      <aside class="deeper">
+        <div>
+          <h2>Read the full analysis</h2>
+          <p>The final paper covers data sources, accuracy, limitations and policy recommendations. The presentation summarizes it for a general audience.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="assets/Final%20Paper-Olinda%20Bandeira.docx" download>Download the paper</a>
+          <a class="btn btn-outline" href="assets/The%20Economic%20impact%20of%20Climate%20change.pptx" download>Download the presentation</a>
+        </div>
+      </aside>
+
+      <nav class="pnav" aria-label="More projects">
+        <a class="prev" href="project-coffee-mapping.html"><small>&larr; Previous project</small><span>Coffee Shop Competitive Mapping</span></a>
+        <a class="next" href="project-refugee-dream-center.html"><small>Next project &rarr;</small><span>Refugee Dream Center</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <small>&copy; <span id="year">2026</span> Olinda Bandeira</small>
+      <small><a href="#top">Back to top</a></small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    var toggle = document.getElementById("navToggle"), links = document.getElementById("navLinks");
+    toggle.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  </script>
+</body>
+</html>

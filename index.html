@@ -115,8 +115,10 @@
     #contact::before { background: var(--white); }
     #contact .stitle { color: var(--white); }
     #contact::before { margin-bottom: clamp(1rem, 2.5vw, 1.6rem); }
-    #contact .contact-grid { margin-top: 1.6rem; }
-    #contact .ccard { padding: 1.4rem 1.4rem; }
+    #contact .contact-grid { margin: 1.2rem auto 0; max-width: 1200px; gap: 3.5rem; }
+    #contact .ccard { padding: .4rem 1rem; }
+    #contact .ccard a, #contact .ccard .cval { font-size: .98rem; }
+    #contact .ccard .clabel { margin-bottom: .3rem; }
     /* short blue divider that opens each section after the hero, so readers can see where one ends and the next begins */
     section + section::before { content: ""; display: block; width: 72px; height: 4px; margin: 0 auto clamp(1.6rem, 3.5vw, 2.4rem); background: var(--ink); border-radius: 2px; }
     .stitle { display: flex; align-items: center; justify-content: center; gap: .4em; text-align: center;
@@ -237,7 +239,8 @@
     .pname { font-family: var(--font-head); font-weight: 800; color: var(--blue); font-size: clamp(1.4rem, 3vw, 1.95rem); }
     .prole { font-family: var(--font-head); font-weight: 700; color: var(--ink); margin: .35rem 0 0; }
     .ptext p.desc { margin: 0; color: var(--body); }
-    .ptext p.plink { margin: 1.2rem 0 0; color: var(--ink); }
+    .ptext p.pbtn { margin: 1.4rem 0 0; }
+    .ptext p.plink { margin: .9rem 0 0; color: var(--ink); }
     .ptext p.plink a { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--blue); }
     .ptext p.plink a:hover { border-bottom-color: var(--blue-dk); }
     .pimg { position: relative; background: linear-gradient(160deg, #1B2A6B, #0C1340); min-height: 300px; }
@@ -366,7 +369,7 @@
         <!-- ===== END REPLACE: PORTRAIT ===== -->
 
         <h1>Olinda Bandeira</h1>
-        <p class="role-line">Urban Informatics · <a class="ilink nu" href="https://www.northeastern.edu" target="_blank" rel="noopener">Northeastern University</a></p>
+        <p class="role-line">Urban Informatics</p>
 
         <!-- ===== OPTIONAL: social links — replace href="#" with real URLs, or delete ===== -->
         <div class="socials" aria-label="Social links">
@@ -489,7 +492,8 @@
               <p class="prole">Data Analyst & Urban Researcher</p>
             </div>
             <p class="desc">Developed a Complaint-to-Violation Ratio (CVR) metric to examine food safety disparities along Boston's Blue Hill Avenue corridor. By linking health inspection data (REI), 311 complaint reports, and neighborhood demographics (ACS), the project uncovers reporting gaps influenced by income, language barriers, and community knowledge—revealing how civic participation and public safety interact across neighborhoods.</p>
-            <p class="plink">To read the entire project, <a href="assets/Final-project.html" download>download the file</a>.</p>
+            <p class="pbtn"><a class="btn" href="project-food-safety.html">View project summary</a></p>
+            <p class="plink">For more detail, <a href="assets/Final-project.html" download>download the file</a>.</p>
           </div>
           <div class="pimg">
             <span class="ph-label">Project image<code>assets/map.png</code></span>
@@ -506,7 +510,8 @@
               <p class="prole">Geospatial Data Analyst</p>
             </div>
             <p class="desc">Analyzed Dunkin' Donuts and Starbucks distribution across eastern Massachusetts using Google Places API and demographic data from Social Explorer. Findings reveal Dunkin's "be everywhere" strategy dominates (80% of outlets) across all income levels, while Starbucks targets premium markets (median income ≈$90K). Competitive hotspots emerge in mid-income counties ($75K–$85K), informing strategic growth opportunities for both brands.</p>
-            <p class="plink">To read the entire project, <a href="assets/Coffee-shop-mapping.html" download>download the file</a>.</p>
+            <p class="pbtn"><a class="btn" href="project-coffee-mapping.html">View project summary</a></p>
+            <p class="plink">For more detail, <a href="assets/Coffee-shop-mapping.html" download>download the file</a>.</p>
           </div>
           <div class="pimg">
             <span class="ph-label">Project image<code>assets/mapping.png</code></span>
@@ -523,7 +528,8 @@
               <p class="prole">GIS Analyst & Policy Researcher</p>
             </div>
             <p class="desc">GIS analysis examining the intersection of flood risk and income inequality in Boston. The research maps climate vulnerabilities across neighborhoods, revealing disproportionate exposure in low-income communities lacking recovery resources. Policy recommendations prioritize resilience infrastructure, equitable resource allocation, and community engagement to support climate adaptation in the most vulnerable areas.</p>
-            <p class="plink">To read the entire project, <a href="assets/Final%20Paper-Olinda%20Bandeira.docx" download>download the full paper</a> or <a href="assets/The%20Economic%20impact%20of%20Climate%20change.pptx" download>the presentation</a>.</p>
+            <p class="pbtn"><a class="btn" href="project-flood-risk.html">View project summary</a></p>
+            <p class="plink">For more detail, <a href="assets/Final%20Paper-Olinda%20Bandeira.docx" download>download the full paper</a> or <a href="assets/The%20Economic%20impact%20of%20Climate%20change.pptx" download>the presentation</a>.</p>
           </div>
           <div class="pimg">
             <span class="ph-label">Project image<code>assets/flood.png</code></span>
@@ -540,7 +546,8 @@
               <p class="prole">Program Coordinator & Community Support</p>
             </div>
             <p class="desc">Supported planning, coordination, and implementation of community programs at RDC, a Providence-based nonprofit empowering refugees and immigrants. Strengthened data systems, coordinated health & safety initiatives, managed project timelines, organized community events and resource fairs, and facilitated food assistance programs to help families access essential services and resources.</p>
-            <p class="plink">To learn more about this project, <a href="https://canva.link/z4ui0z8v6y0pgha" target="_blank" rel="noopener">view the full presentation</a>.</p>
+            <p class="pbtn"><a class="btn" href="project-refugee-dream-center.html">View project summary</a></p>
+            <p class="plink">For more detail, <a href="https://canva.link/z4ui0z8v6y0pgha" target="_blank" rel="noopener">view the full presentation</a>.</p>
           </div>
           <div class="pimg">
             <span class="ph-label">Project image<code>assets/Coop.png</code></span>

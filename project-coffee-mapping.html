@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coffee Shop Competitive Mapping — Olinda Bandeira</title>
+  <meta name="description" content="How Dunkin' Donuts and Starbucks locate across eastern Massachusetts, and what income patterns reveal about each brand's strategy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Olinda Bandeira — home">
+        <span class="sq" aria-hidden="true"></span>
+        <span class="name">Olinda Bandeira</span>
+        <span class="slash">/</span>
+        <span class="role">Urban Informatics</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#about">About Me</a></li>
+        <li><a href="index.html#resume">Resume</a></li>
+        <li><a class="active" href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#awards">Awards</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="phero">
+      <div class="wrap">
+        <a class="back" href="index.html#projects">&larr; All projects</a>
+        <p class="eyebrow"><span class="sq" aria-hidden="true"></span>Geospatial Data Analyst</p>
+        <h1>Coffee Shop Competitive Mapping</h1>
+        <p class="lede">Dunkin' is everywhere. Starbucks is selective. I mapped both across eastern Massachusetts and tested what neighborhood income says about each brand's growth strategy.</p>
+        <ul class="meta">
+          <li>R &amp; RStudio</li>
+          <li>ggplot2</li>
+          <li>Google Places API</li>
+          <li>Social Explorer</li>
+          <li>Canva infographic</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap showcase">
+      <figure>
+        <a class="shot" href="assets/mapping.png" target="_blank" rel="noopener"><img src="assets/mapping.png" alt="Bar chart of Dunkin' Donuts and Starbucks shops by Massachusetts county, drawn with cup and logo icons" /></a>
+        <figcaption><strong>Shops by county.</strong> Dunkin' leads in every county; Starbucks is concentrated in Middlesex and Suffolk.</figcaption>
+      </figure>
+      <div class="stats">
+        <div class="stat"><span class="num">936</span><span class="lab">shops mapped across six counties</span></div>
+        <div class="stat"><span class="num">79.8%</span><span class="lab">of outlets are Dunkin' (Starbucks 20.2%)</span></div>
+        <div class="stat"><span class="num">1,000+</span><span class="lab">census tracts joined to median income and population</span></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>The question</h2>
+        <div class="copy">
+          <p>Two chains sell coffee to the same region with different business models. Where does each one open, and does the income of the surrounding area explain it? The answer shows where the brands compete head to head and where each has room to grow.</p>
+          <p>I combined store locations with census-tract median income and population for six counties (Bristol, Essex, Middlesex, Norfolk, Plymouth and Suffolk), then compared shop counts, market share and income profiles by brand.</p>
+        </div>
+      </section>
+
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>What the data shows</h2>
+        <ol class="findings">
+          <li><b>Dunkin' follows a "be everywhere" strategy.</b> It holds about 80% of outlets and leads in every county, across low-, middle- and high-income areas.</li>
+          <li><b>Starbucks targets premium markets.</b> Its shops sit in higher-income areas, with a median near $90K against the mid-$70Ks for Dunkin'.</li>
+          <li><b>Competition peaks in the middle.</b> The two income profiles overlap most in mid-income areas, roughly $75K to $85K, which makes them the competitive hotspots.</li>
+          <li><b>Starbucks' footprint is uneven.</b> It is about 30% of shops in Suffolk and 28% in Middlesex, but only about 5% in Bristol.</li>
+        </ol>
+        <div class="gallery">
+          <figure class="wide">
+            <a class="shot" href="assets/projects/coffee-county-map.png" target="_blank" rel="noopener"><img src="assets/projects/coffee-county-map.png" alt="Map of Dunkin' Donuts and Starbucks store locations by county in eastern Massachusetts" loading="lazy" /></a>
+            <figcaption><strong>Where the shops are.</strong> Each dot is a store, with county boundaries on top.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/projects/coffee-county-bars.png" target="_blank" rel="noopener"><img src="assets/projects/coffee-county-bars.png" alt="Stacked bar chart of Dunkin' and Starbucks shops by county" loading="lazy" /></a>
+            <figcaption><strong>Total outlets by county.</strong> Middlesex has the most, with 295.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/projects/coffee-market-share.png" target="_blank" rel="noopener"><img src="assets/projects/coffee-market-share.png" alt="Donut chart: Dunkin' 79.8 percent, Starbucks 20.2 percent of total shops" loading="lazy" /></a>
+            <figcaption><strong>Market share.</strong> Dunkin' 79.8%, Starbucks 20.2%.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/projects/coffee-income-density.png" target="_blank" rel="noopener"><img src="assets/projects/coffee-income-density.png" alt="Density curves of median income for areas with Dunkin' and Starbucks shops" loading="lazy" /></a>
+            <figcaption><strong>Income profiles overlap in the middle.</strong> Starbucks' curve is shifted toward higher incomes.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/projects/coffee-income-boxplot.png" target="_blank" rel="noopener"><img src="assets/projects/coffee-income-boxplot.png" alt="Boxplot of median income weighted by number of shops, for Dunkin' and Starbucks" loading="lazy" /></a>
+            <figcaption><strong>Income, weighted by shops.</strong> Starbucks' median is higher and its range narrower.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="psec">
+        <h2><span class="sq" aria-hidden="true"></span>Why it matters</h2>
+        <div class="copy">
+          <p>For Dunkin', the strategy is saturation: low prices, convenience and reach. For Starbucks, it is positioning: fewer shops in markets that can support a premium. The mid-income overlap is where either brand could win or lose ground, so that is where a growth decision is hardest and most valuable.</p>
+          <p><b>Limits:</b> the data is a 2016 snapshot, income is measured at the census-tract level, and shop counts say nothing about sales or foot traffic.</p>
+        </div>
+      </section>
+
+      <aside class="deeper">
+        <div>
+          <h2>Read the full analysis</h2>
+          <p>The complete R Markdown report has the cleaned data, summary statistics for each brand and county, and every chart with its code.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="assets/Coffee-shop-mapping.html" download>Download the full report</a>
+          <a class="btn btn-outline" href="assets/Coffee-shop-mapping.html" target="_blank" rel="noopener">Open in browser</a>
+        </div>
+      </aside>
+
+      <nav class="pnav" aria-label="More projects">
+        <a class="prev" href="project-food-safety.html"><small>&larr; Previous project</small><span>Community-Inspired Food Safety Metric</span></a>
+        <a class="next" href="project-flood-risk.html"><small>Next project &rarr;</small><span>Flood Risk &amp; Socioeconomic Vulnerability</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <small>&copy; <span id="year">2026</span> Olinda Bandeira</small>
+      <small><a href="#top">Back to top</a></small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    var toggle = document.getElementById("navToggle"), links = document.getElementById("navLinks");
+    toggle.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  </script>
+</body>
+</html>
