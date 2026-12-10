@@ -234,15 +234,16 @@
     .pname-wrap { border-left: 6px solid var(--blue); padding-left: 1.15rem; }
     .pname { font-family: var(--font-head); font-weight: 800; color: var(--blue); font-size: clamp(1.4rem, 3vw, 1.95rem); }
     .prole { font-family: var(--font-head); font-weight: 700; color: var(--ink); margin: .35rem 0 0; }
-    .pqa { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem 2.4rem; margin-top: 1.5rem; }
-    .pqa h4 { font-family: var(--font-head); font-weight: 800; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin: 0 0 .3rem; }
-    .pqa p { margin: 0; color: var(--body); font-size: .96rem; }
-    .pfigs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.8rem; }
-    .pfigs.one { grid-template-columns: 1fr; }
-    .pfigs a { display: block; background: #EEF1F8; overflow: hidden; }
-    .pfigs img { width: 100%; height: 210px; object-fit: contain; display: block; transition: transform .25s; }
-    .pfigs a:hover img { transform: scale(1.03); }
-    .pfigs.one img { height: 300px; }
+    .pqa { margin-top: 1.4rem; }
+    .pqa p { margin: 0 0 .9rem; color: var(--body); }
+    .pcar { position: relative; margin-top: 1.6rem; }
+    .pfigs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; background: #EEF1F8; }
+    .pfigs::-webkit-scrollbar { display: none; }
+    .pfigs a { flex: 0 0 100%; scroll-snap-align: start; display: block; }
+    .pfigs img { width: 100%; height: clamp(260px, 42vw, 420px); object-fit: contain; display: block; }
+    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: var(--blue); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
+    .car-btn:hover { background: var(--blue-dk); }
+    .car-btn.prev { left: .7rem; } .car-btn.next { right: .7rem; }
     .pfoot { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.6rem; }
     .pfoot p { margin: 0; color: var(--ink); }
     .pfoot p a { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--blue); }
@@ -306,8 +307,6 @@
       .rcard { grid-template-columns: 1fr; row-gap: 1.4rem; padding-left: calc(var(--rpad) + 1rem); }
       .award-banner { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
-      .pqa { grid-template-columns: 1fr; }
-      .pfigs { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .carousel-main { padding-inline: 2.7rem; }
@@ -492,10 +491,8 @@
             <p class="prole">Data Analyst &amp; Urban Researcher</p>
           </div>
           <div class="pqa">
-            <div><h4>Question</h4><p>Where do food-safety problems along Boston's Blue Hill Avenue corridor go unreported, and what explains the gap?</p></div>
-            <div><h4>Problem</h4><p>311 complaints are often read as a signal of unsafe food establishments, but who reports depends on income, language and trust in the city. Complaints alone can hide real risk.</p></div>
-            <div><h4>Data &amp; analysis</h4><p>Linked health inspections (REI), 311 complaints and ACS demographics at the neighborhood level, then built a Complaint-to-Violation Ratio (CVR) and tested how violations, complaints and inspections relate.</p></div>
-            <div><h4>Findings</h4><p>Severe violations and 311 complaints correlate at r&nbsp;=&nbsp;0.82 citywide, and CVR maps where reporting lags behind risk. The Blue Hill vs. Roxbury difference was not statistically significant.</p></div>
+            <p>Where do food-safety problems along Boston's Blue Hill Avenue corridor go unreported, and what explains the gap? 311 complaints are often read as a signal of unsafe food establishments, but who reports depends on income, language and trust in the city. Complaints alone can hide real risk.</p>
+            <p>Linked health inspections (REI), 311 complaints and ACS demographics at the neighborhood level, then built a Complaint-to-Violation Ratio (CVR) and tested how violations, complaints and inspections relate. Severe violations and 311 complaints correlate at r&nbsp;=&nbsp;0.82 citywide, and CVR maps where reporting lags behind risk. The Blue Hill vs. Roxbury difference was not statistically significant.</p>
           </div>
           <div class="pfigs">
             <a href="project-food-safety.html"><img src="assets/map.png" alt="Blue Hill Avenue food safety violations map" /></a>
@@ -514,10 +511,8 @@
             <p class="prole">Geospatial Data Analyst</p>
           </div>
           <div class="pqa">
-            <div><h4>Question</h4><p>Where do Dunkin' and Starbucks open across eastern Massachusetts, and does neighborhood income explain it?</p></div>
-            <div><h4>Problem</h4><p>Two chains with different business models sell to the same region. It is unclear where they compete head to head and where each has room to grow.</p></div>
-            <div><h4>Data &amp; analysis</h4><p>Mapped 936 shops across six counties and joined them to census-tract median income and population, then compared shop counts, market share and income profiles by brand in R.</p></div>
-            <div><h4>Findings</h4><p>Dunkin' accounts for 79.8% of outlets and appears at every income level, while Starbucks (20.2%) clusters in higher-income, denser markets such as Suffolk and Middlesex counties.</p></div>
+            <p>Where do Dunkin' and Starbucks open across eastern Massachusetts, and does neighborhood income explain it? Two chains with different business models sell to the same region. It is unclear where they compete head to head and where each has room to grow.</p>
+            <p>Mapped 936 shops across six counties and joined them to census-tract median income and population, then compared shop counts, market share and income profiles by brand in R. Dunkin' accounts for 79.8% of outlets and appears at every income level, while Starbucks (20.2%) clusters in higher-income, denser markets such as Suffolk and Middlesex counties.</p>
           </div>
           <div class="pfigs">
             <a href="project-coffee-mapping.html"><img src="assets/mapping.png" alt="Dunkin' Donuts and Starbucks distribution map" /></a>
@@ -536,10 +531,8 @@
             <p class="prole">GIS Analyst &amp; Policy Researcher</p>
           </div>
           <div class="pqa">
-            <div><h4>Question</h4><p>Which parts of Boston are both most exposed to flooding and home to low-income residents?</p></div>
-            <div><h4>Problem</h4><p>Climate change is raising coastal flood risk, and communities with fewer resources recover the slowest. Resilience funding needs to be targeted, not spread evenly.</p></div>
-            <div><h4>Data &amp; analysis</h4><p>Overlaid NOAA sea level rise scenarios (0&ndash;10 ft), ACS income by tract and low-income housing locations in ArcGIS Pro, using Jenks natural breaks and kernel density.</p></div>
-            <div><h4>Findings</h4><p>The overlay shows where flood exposure and low income coincide. Recommendations: prioritize resilience infrastructure, allocate resources equitably and engage the community.</p></div>
+            <p>Which parts of Boston are both most exposed to flooding and home to low-income residents? Climate change is raising coastal flood risk, and communities with fewer resources recover the slowest. Resilience funding needs to be targeted, not spread evenly.</p>
+            <p>Overlaid NOAA sea level rise scenarios (0&ndash;10 ft), ACS income by tract and low-income housing locations in ArcGIS Pro, using Jenks natural breaks and kernel density. The overlay shows where flood exposure and low income coincide. Recommendations: prioritize resilience infrastructure, allocate resources equitably and engage the community.</p>
           </div>
           <div class="pfigs">
             <a href="project-flood-risk.html"><img src="assets/projects/flood-sea-levels.jpg" alt="Sea level rise scenarios, 0 ft to 10 ft" /></a>
@@ -558,10 +551,8 @@
             <p class="prole">Program Coordinator &amp; Community Support</p>
           </div>
           <div class="pqa">
-            <div><h4>Question</h4><p>How can a community nonprofit keep health, safety and food programs running reliably for refugee and immigrant families?</p></div>
-            <div><h4>Problem</h4><p>Families need steady access to essential services, and that depends on organized data, clear timelines and well-run community events.</p></div>
-            <div><h4>Data &amp; approach</h4><p>Strengthened data systems in Salesforce (cases) and REDCap (health data), and coordinated programs, timelines and resource fairs across five areas of responsibility.</p></div>
-            <div><h4>Contribution</h4><p>Supported health and safety workshops, community events and food assistance at RDC, a Providence-based nonprofit serving refugees and immigrants.</p></div>
+            <p>How can a community nonprofit keep health, safety and food programs running reliably for refugee and immigrant families? Families need steady access to essential services, and that depends on organized data, clear timelines and well-run community events.</p>
+            <p>Strengthened data systems in Salesforce (cases) and REDCap (health data), and coordinated programs, timelines and resource fairs across five areas of responsibility. Supported health and safety workshops, community events and food assistance at RDC, a Providence-based nonprofit serving refugees and immigrants.</p>
           </div>
           <div class="pfigs one">
             <a href="project-refugee-dream-center.html"><img src="assets/Coop.png" alt="Refugee Dream Center co-op poster" /></a>
@@ -671,6 +662,25 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Figure carousels: one figure at a time, with arrows
+    document.querySelectorAll(".pfigs").forEach(function (track) {
+      var wrap = document.createElement("div");
+      wrap.className = "pcar";
+      track.parentNode.insertBefore(wrap, track);
+      wrap.appendChild(track);
+      if (track.children.length < 2) return;
+      [["prev", "‹", "Previous figure", -1], ["next", "›", "Next figure", 1]].forEach(function (b) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "car-btn " + b[0]; btn.textContent = b[1]; btn.setAttribute("aria-label", b[2]);
+        btn.addEventListener("click", function () {
+          var w = track.clientWidth, max = track.scrollWidth - w, x = track.scrollLeft + b[3] * w;
+          if (x > max + 4) x = 0; else if (x < -4) x = max;
+          track.scrollTo({ left: x, behavior: "smooth" });
+        });
+        wrap.appendChild(btn);
+      });
+    });
 
     // Mobile menu
     var toggle = document.getElementById("navToggle");
