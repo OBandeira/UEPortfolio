@@ -230,21 +230,24 @@
 
     #skills { padding-block: clamp(.8rem, 2vw, 1.4rem); }
     /* ---------------- PROJECTS ---------------- */
-    .pcard { background: var(--white); box-shadow: var(--card-sh); margin-top: 2.2rem; padding: clamp(1.6rem, 4vw, 2.8rem); }
+    .pcard { background: var(--white); box-shadow: var(--card-sh); margin-top: 2.2rem; padding: clamp(1.4rem, 3vw, 2.4rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.4rem, 3vw, 2.8rem); align-items: start; }
+    .pcar { position: relative; align-self: center; }
     .pname-wrap { border-left: 6px solid var(--blue); padding-left: 1.15rem; }
     .pname { font-family: var(--font-head); font-weight: 800; color: var(--blue); font-size: clamp(1.4rem, 3vw, 1.95rem); }
     .prole { font-family: var(--font-head); font-weight: 700; color: var(--ink); margin: .35rem 0 0; }
-    .pqa { margin-top: 1.4rem; }
-    .pqa p { margin: 0 0 .9rem; color: var(--body); }
-    .pcar { position: relative; margin-top: 1.6rem; }
-    .pfigs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; background: #EEF1F8; }
+    .pqa { margin-top: 1.3rem; }
+    .pqa p { margin: 0 0 .9rem; color: var(--body); font-size: .96rem; }
+    .pfigs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
     .pfigs::-webkit-scrollbar { display: none; }
     .pfigs a { flex: 0 0 100%; scroll-snap-align: start; display: block; }
-    .pfigs img { width: 100%; height: clamp(260px, 42vw, 420px); object-fit: contain; display: block; }
-    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: var(--blue); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
-    .car-btn:hover { background: var(--blue-dk); }
-    .car-btn.prev { left: .7rem; } .car-btn.next { right: .7rem; }
-    .pfoot { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.6rem; }
+    .pfigs img { width: 100%; height: clamp(280px, 38vw, 480px); object-fit: contain; display: block; }
+    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.4rem; height: 2.4rem; border: 0; background: transparent; color: #8a93a8; font-size: 2.4rem; line-height: 1; cursor: pointer; padding: 0; }
+    .car-btn:hover { color: var(--blue); }
+    .car-btn.prev { left: -.4rem; } .car-btn.next { right: -.4rem; }
+    .car-dots { display: flex; justify-content: center; gap: .55rem; margin-top: .8rem; }
+    .car-dots button { width: .8rem; height: .8rem; border-radius: 50%; border: 0; padding: 0; background: #c9cedb; cursor: pointer; }
+    .car-dots button.on { background: var(--blue); }
+    .pfoot { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.4rem; }
     .pfoot p { margin: 0; color: var(--ink); }
     .pfoot p a { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--blue); }
     .pfoot p a:hover { border-bottom-color: var(--blue-dk); }
@@ -307,6 +310,8 @@
       .rcard { grid-template-columns: 1fr; row-gap: 1.4rem; padding-left: calc(var(--rpad) + 1rem); }
       .award-banner { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
+      .pcard { grid-template-columns: 1fr; }
+      .car-btn.prev { left: 0; } .car-btn.next { right: 0; }
     }
     @media (max-width: 560px) {
       .carousel-main { padding-inline: 2.7rem; }
@@ -483,83 +488,100 @@
         <h2 class="stitle"><span class="sq" aria-hidden="true"></span>Projects</h2>
         <p class="lead-center">A selection of my work.</p>
 
-        <!-- Each card: Question / Problem / Data & analysis / Findings, a figure strip, then links. To add a project, copy one <article class="pcard">. -->
+        <!-- Each card: figure carousel on the left; title, text and links on the right. To add a project, copy one <article class="pcard">. -->
 
         <article class="pcard">
-          <div class="pname-wrap">
-            <h3 class="pname">Community-Inspired Food Safety Metric</h3>
-            <p class="prole">Data Analyst &amp; Urban Researcher</p>
-          </div>
-          <div class="pqa">
-            <p>Where do food-safety problems along Boston's Blue Hill Avenue corridor go unreported, and what explains the gap? 311 complaints are often read as a signal of unsafe food establishments, but who reports depends on income, language and trust in the city. Complaints alone can hide real risk.</p>
-            <p>Linked health inspections (REI), 311 complaints and ACS demographics at the neighborhood level, then built a Complaint-to-Violation Ratio (CVR) and tested how violations, complaints and inspections relate. Severe violations and 311 complaints correlate at r&nbsp;=&nbsp;0.82 citywide, and CVR maps where reporting lags behind risk. The Blue Hill vs. Roxbury difference was not statistically significant.</p>
-          </div>
           <div class="pfigs">
             <a href="project-food-safety.html"><img src="assets/map.png" alt="Blue Hill Avenue food safety violations map" /></a>
             <a href="project-food-safety.html"><img src="assets/projects/foodsafety-cvr-map.png" alt="Complaint-to-Violation Ratio map" /></a>
             <a href="project-food-safety.html"><img src="assets/projects/foodsafety-scatter.png" alt="Scatter plot of violations against complaints" /></a>
+            <a href="project-food-safety.html"><img src="assets/projects/foodsafety-correlations.png" alt="Correlation matrix of violations, complaints and inspections" /></a>
           </div>
-          <div class="pfoot">
-            <a class="btn" href="project-food-safety.html">View project summary</a>
-            <p class="plink">For more detail, <a href="assets/Final-project.html" download>download the file</a>.</p>
+          <div class="ptext">
+            <div class="pname-wrap">
+              <h3 class="pname">Community-Inspired Food Safety Metric</h3>
+              <p class="prole">Data Analyst &amp; Urban Researcher</p>
+            </div>
+            <div class="pqa">
+              <p>City enforcement leans on 311 complaints, but not every resident has the same chance to file one. Unfamiliarity with city systems, language barriers and trust can keep a complaint from ever being made, even when conditions are poor. Conversations along Boston's Blue Hill Avenue corridor raised the question behind this project: where is food safety risk high while reporting stays low, and what explains the gap?</p>
+              <p>I linked three datasets at the neighborhood level in R: Boston's health inspections (REI), 311 "Unsanitary Conditions &ndash; Food" complaints, and American Community Survey data on income, education and building age. Severe violations were averaged by Neighborhood Statistical Area so one inspection could not inflate a neighborhood. I then built a Complaint-to-Violation Ratio (CVR), food complaints divided by severe violations, where a low value flags documented risk that is not matched by civic reporting.</p>
+              <p>Citywide, severe violations and 311 complaints rise together (r&nbsp;=&nbsp;0.82), partly driven by a few large commercial districts. Neighborhoods with more bachelor's degrees and higher incomes had higher CVRs, while lower-income areas filed fewer complaints even where risks were present, and older building stock carried more violations. The Blue Hill / Roxbury difference was not statistically significant, likely because the corridor has few neighborhoods, but it fits the regression results and what I saw on the ground. A lack of complaints does not mean a neighborhood is safer.</p>
+            </div>
+            <div class="pfoot">
+              <a class="btn" href="project-food-safety.html">View project summary</a>
+              <p class="plink">For more detail, <a href="assets/Final-project.html" download>download the file</a>.</p>
+            </div>
           </div>
         </article>
 
         <article class="pcard">
-          <div class="pname-wrap">
-            <h3 class="pname">Coffee Shop Competitive Mapping</h3>
-            <p class="prole">Geospatial Data Analyst</p>
-          </div>
-          <div class="pqa">
-            <p>Where do Dunkin' and Starbucks open across eastern Massachusetts, and does neighborhood income explain it? Two chains with different business models sell to the same region. It is unclear where they compete head to head and where each has room to grow.</p>
-            <p>Mapped 936 shops across six counties and joined them to census-tract median income and population, then compared shop counts, market share and income profiles by brand in R. Dunkin' accounts for 79.8% of outlets and appears at every income level, while Starbucks (20.2%) clusters in higher-income, denser markets such as Suffolk and Middlesex counties.</p>
-          </div>
           <div class="pfigs">
             <a href="project-coffee-mapping.html"><img src="assets/mapping.png" alt="Dunkin' Donuts and Starbucks distribution map" /></a>
             <a href="project-coffee-mapping.html"><img src="assets/projects/coffee-county-bars.png" alt="Shops per county by brand" /></a>
             <a href="project-coffee-mapping.html"><img src="assets/projects/coffee-market-share.png" alt="Market share of Dunkin' and Starbucks" /></a>
+            <a href="project-coffee-mapping.html"><img src="assets/projects/coffee-income-density.png" alt="Income distribution around each brand's shops" /></a>
+            <a href="project-coffee-mapping.html"><img src="assets/projects/coffee-income-boxplot.png" alt="Income by brand, weighted by shops" /></a>
           </div>
-          <div class="pfoot">
-            <a class="btn" href="project-coffee-mapping.html">View project summary</a>
-            <p class="plink">For more detail, <a href="assets/Coffee-shop-mapping.html" download>download the file</a>.</p>
+          <div class="ptext">
+            <div class="pname-wrap">
+              <h3 class="pname">Coffee Shop Competitive Mapping</h3>
+              <p class="prole">Geospatial Data Analyst</p>
+            </div>
+            <div class="pqa">
+              <p>Dunkin' and Starbucks sell coffee to the same region with very different business models. This project asks where each chain opens across eastern Massachusetts and whether the income of the surrounding neighborhood explains it. The answer shows where the brands compete head to head and where each still has room to grow.</p>
+              <p>I mapped 936 shops across six counties (Bristol, Essex, Middlesex, Norfolk, Plymouth and Suffolk) and joined them to census-tract median income and population for more than 1,000 tracts. Using R, I compared shop counts, market share and income profiles by brand, and summarized the results in a map-based infographic.</p>
+              <p>Dunkin' follows a "be everywhere" strategy: about 80% of outlets, the lead in every county, and a presence across low-, middle- and high-income areas. Starbucks (20.2%) is selective, with shops in higher-income areas (a median near $90K against the mid-$70Ks for Dunkin') and an uneven footprint, about 30% of shops in Suffolk and 28% in Middlesex but only about 5% in Bristol. The two income profiles overlap most in mid-income areas, roughly $75K to $85K, which makes them the competitive hotspots where a growth decision is hardest and most valuable.</p>
+            </div>
+            <div class="pfoot">
+              <a class="btn" href="project-coffee-mapping.html">View project summary</a>
+              <p class="plink">For more detail, <a href="assets/Coffee-shop-mapping.html" download>download the file</a>.</p>
+            </div>
           </div>
         </article>
 
         <article class="pcard">
-          <div class="pname-wrap">
-            <h3 class="pname">Flood Risk &amp; Socioeconomic Vulnerability</h3>
-            <p class="prole">GIS Analyst &amp; Policy Researcher</p>
-          </div>
-          <div class="pqa">
-            <p>Which parts of Boston are both most exposed to flooding and home to low-income residents? Climate change is raising coastal flood risk, and communities with fewer resources recover the slowest. Resilience funding needs to be targeted, not spread evenly.</p>
-            <p>Overlaid NOAA sea level rise scenarios (0&ndash;10 ft), ACS income by tract and low-income housing locations in ArcGIS Pro, using Jenks natural breaks and kernel density. The overlay shows where flood exposure and low income coincide. Recommendations: prioritize resilience infrastructure, allocate resources equitably and engage the community.</p>
-          </div>
           <div class="pfigs">
+            <a href="project-flood-risk.html"><img src="assets/flood.png" alt="Flood risk and socioeconomic vulnerability map of Boston" /></a>
+            <a href="project-flood-risk.html"><img src="assets/projects/flood-income-housing.jpg" alt="Income by census tract with low-income housing" /></a>
             <a href="project-flood-risk.html"><img src="assets/projects/flood-sea-levels.jpg" alt="Sea level rise scenarios, 0 ft to 10 ft" /></a>
-            <a href="project-flood-risk.html"><img src="assets/projects/flood-overlay.jpg" alt="Flood zones overlaid on income" /></a>
-            <a href="project-flood-risk.html"><img src="assets/projects/flood-density.jpg" alt="Kernel density of low-income housing" /></a>
+            <a href="project-flood-risk.html"><img src="assets/projects/flood-overlay.jpg" alt="Flood zones overlaid on low-income housing" /></a>
+            <a href="project-flood-risk.html"><img src="assets/projects/flood-density.jpg" alt="Density of low-income housing inside the 10 ft flood zone" /></a>
           </div>
-          <div class="pfoot">
-            <a class="btn" href="project-flood-risk.html">View project summary</a>
-            <p class="plink">For more detail, <a href="assets/Final%20Paper-Olinda%20Bandeira.docx" download>download the full paper</a> or <a href="assets/The%20Economic%20impact%20of%20Climate%20change.pptx" download>the presentation</a>.</p>
+          <div class="ptext">
+            <div class="pname-wrap">
+              <h3 class="pname">Flood Risk &amp; Socioeconomic Vulnerability</h3>
+              <p class="prole">GIS Analyst &amp; Policy Researcher</p>
+            </div>
+            <div class="pqa">
+              <p>Climate change is raising coastal flood risk in Boston, and the communities with the fewest resources are the hardest hit and the slowest to recover. This project asks which parts of the city are both most exposed to flooding and home to low-income residents, so that resilience policy can put money and infrastructure where the need is greatest instead of spreading it evenly.</p>
+              <p>In ArcGIS Pro, I combined NOAA sea level rise layers from MassGIS (0 to 10 ft), American Community Survey income by census tract, and the locations of low-income housing properties clipped to Boston. Income was classified with natural breaks (Jenks), flood zones were overlaid with income and housing, and a kernel density surface of low-income housing was laid over the 10 ft flood zone to show where vulnerable housing clusters inside the risk area.</p>
+              <p>Roxbury, Mattapan and East Boston have the lowest median incomes, while flood risk is highest along the waterfront, with East Boston, South Boston and the Seaport standing out even at 0 ft. East Boston is both a high flood-risk zone and home to substantial low-income housing, and at 10 ft the housing clusters strongly inside flood-prone areas. I recommend building resilience where it is needed, bringing climate risk into housing and zoning decisions, and planning with the residents affected.</p>
+            </div>
+            <div class="pfoot">
+              <a class="btn" href="project-flood-risk.html">View project summary</a>
+              <p class="plink">For more detail, <a href="assets/Final%20Paper-Olinda%20Bandeira.docx" download>download the full paper</a> or <a href="assets/The%20Economic%20impact%20of%20Climate%20change.pptx" download>the presentation</a>.</p>
+            </div>
           </div>
         </article>
 
         <article class="pcard">
-          <div class="pname-wrap">
-            <h3 class="pname">Refugee Dream Center</h3>
-            <p class="prole">Program Coordinator &amp; Community Support</p>
-          </div>
-          <div class="pqa">
-            <p>How can a community nonprofit keep health, safety and food programs running reliably for refugee and immigrant families? Families need steady access to essential services, and that depends on organized data, clear timelines and well-run community events.</p>
-            <p>Strengthened data systems in Salesforce (cases) and REDCap (health data), and coordinated programs, timelines and resource fairs across five areas of responsibility. Supported health and safety workshops, community events and food assistance at RDC, a Providence-based nonprofit serving refugees and immigrants.</p>
-          </div>
-          <div class="pfigs one">
+          <div class="pfigs">
             <a href="project-refugee-dream-center.html"><img src="assets/Coop.png" alt="Refugee Dream Center co-op poster" /></a>
           </div>
-          <div class="pfoot">
-            <a class="btn" href="project-refugee-dream-center.html">View project summary</a>
-            <p class="plink">For more detail, <a href="https://canva.link/z4ui0z8v6y0pgha" target="_blank" rel="noopener">view the full presentation</a>.</p>
+          <div class="ptext">
+            <div class="pname-wrap">
+              <h3 class="pname">Refugee Dream Center</h3>
+              <p class="prole">Program Coordinator &amp; Community Support</p>
+            </div>
+            <div class="pqa">
+              <p>Refugee Dream Center (RDC) is a Providence-based nonprofit that empowers refugees and immigrants through health and safety programs, community support and food assistance. Families need steady access to essential services, and that depends on organized data, clear timelines and well-run community events. My co-op put me where programs, people and data meet, the same place urban informatics works.</p>
+              <p>I supported the planning and coordination of health and safety programs, managed project timelines and materials, and helped with grant activities and reporting. I also managed service records and participant data in Salesforce (case management) and REDCap (health data), collecting, organizing and analyzing data to support monitoring, evaluation and reporting to funders and partners.</p>
+              <p>In the community, I delivered and supported workshops on blood pressure, nutrition, asthma, diabetes, environmental health and lead safety, organized events and resource fairs, helped families connect to transportation, housing and the U.S. health system, and supported food assistance by organizing supplies and coordinating pickups. It also showed me how language, trust and access shape who benefits from public services, the same question behind my food safety project.</p>
+            </div>
+            <div class="pfoot">
+              <a class="btn" href="project-refugee-dream-center.html">View project summary</a>
+              <p class="plink">For more detail, <a href="https://canva.link/z4ui0z8v6y0pgha" target="_blank" rel="noopener">view the full presentation</a>.</p>
+            </div>
           </div>
         </article>
 
@@ -663,23 +685,33 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Figure carousels: one figure at a time, with arrows
+    // Figure carousels: one figure at a time, with arrows and dots
     document.querySelectorAll(".pfigs").forEach(function (track) {
       var wrap = document.createElement("div");
       wrap.className = "pcar";
       track.parentNode.insertBefore(wrap, track);
       wrap.appendChild(track);
-      if (track.children.length < 2) return;
-      [["prev", "‹", "Previous figure", -1], ["next", "›", "Next figure", 1]].forEach(function (b) {
+      var n = track.children.length;
+      if (n < 2) return;
+      var dots = document.createElement("div");
+      dots.className = "car-dots";
+      var go = function (i) { track.scrollTo({ left: ((i % n) + n) % n * track.clientWidth, behavior: "smooth" }); };
+      var cur = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+      for (var i = 0; i < n; i++) (function (i) {
+        var d = document.createElement("button");
+        d.type = "button"; d.setAttribute("aria-label", "Show figure " + (i + 1));
+        d.addEventListener("click", function () { go(i); });
+        dots.appendChild(d);
+      })(i);
+      [["prev", "\u2039", "Previous figure", -1], ["next", "\u203A", "Next figure", 1]].forEach(function (b) {
         var btn = document.createElement("button");
         btn.type = "button"; btn.className = "car-btn " + b[0]; btn.textContent = b[1]; btn.setAttribute("aria-label", b[2]);
-        btn.addEventListener("click", function () {
-          var w = track.clientWidth, max = track.scrollWidth - w, x = track.scrollLeft + b[3] * w;
-          if (x > max + 4) x = 0; else if (x < -4) x = max;
-          track.scrollTo({ left: x, behavior: "smooth" });
-        });
+        btn.addEventListener("click", function () { go(cur() + b[3]); });
         wrap.appendChild(btn);
       });
+      wrap.appendChild(dots);
+      var mark = function () { var c = cur(); Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === c ? "on" : ""; }); };
+      track.addEventListener("scroll", mark); mark();
     });
 
     // Mobile menu
