@@ -249,6 +249,10 @@
     .car-dots { display: flex; justify-content: center; gap: .55rem; padding: .8rem 0; }
     .car-dots button { width: .8rem; height: .8rem; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.35); cursor: pointer; }
     .car-dots button.on { background: #fff; }
+    .more-wrap { text-align: center; margin: 2rem 0 0; }
+    .more-btn { background: none; border: 0; padding: .4rem .8rem; cursor: pointer; font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; color: var(--blue); }
+    .more-btn:hover { color: var(--blue-dk); text-decoration: underline; text-underline-offset: 4px; }
+    #moreProjects[hidden] { display: none; }
     .pfoot { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.4rem; }
     .pfoot p { margin: 0; color: var(--ink); }
     .pfoot p a { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--blue); }
@@ -541,6 +545,7 @@
           </div>
         </article>
 
+        <div id="moreProjects" hidden>
         <article class="pcard">
           <div class="pfigs">
             <a href="project-flood-risk.html"><img src="assets/flood.png" alt="Flood risk and socioeconomic vulnerability map of Boston" /></a>
@@ -593,6 +598,9 @@
             </div>
           </div>
         </article>
+        </div>
+
+        <p class="more-wrap"><button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="moreProjects">View More Projects</button></p>
 
       </div>
     </section>
@@ -693,6 +701,17 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // "View More Projects" toggle
+    (function () {
+      var btn = document.getElementById("moreBtn"), box = document.getElementById("moreProjects");
+      btn.addEventListener("click", function () {
+        var open = box.hasAttribute("hidden");
+        if (open) box.removeAttribute("hidden"); else box.setAttribute("hidden", "");
+        btn.textContent = open ? "View Fewer Projects" : "View More Projects";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    })();
 
     // Figure carousels: one figure at a time, with arrows and dots
     document.querySelectorAll(".pfigs").forEach(function (track) {
