@@ -158,3 +158,9 @@ footer small { color: var(--muted); font-family: var(--font-head); font-weight: 
   .nav-links li { border-top: 1px solid var(--line); }
   .nav-links a { display: block; padding: 1.05rem var(--pad); }
 }
+
+/* organization links */
+.social { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 0; padding: 0; }
+.social a { display: inline-block; padding: .45rem 1rem; background: var(--blue); color: #fff; border-radius: 999px; font-family: var(--font-head); font-weight: 700; font-size: .85rem; letter-spacing: .03em; }
+.social a:hover { background: var(--blue-dk); }
+.social-label { margin: 1.2rem 0 0; font-family: var(--font-head); font-weight: 800; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
