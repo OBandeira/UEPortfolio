@@ -241,9 +241,9 @@
     .pfigs::-webkit-scrollbar { display: none; }
     .pfigs a { flex: 0 0 100%; scroll-snap-align: start; display: block; }
     .pfigs img { width: 100%; height: clamp(280px, 38vw, 480px); object-fit: contain; display: block; }
-    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.4rem; height: 2.4rem; border: 0; background: transparent; color: #8a93a8; font-size: 2.4rem; line-height: 1; cursor: pointer; padding: 0; }
-    .car-btn:hover { color: var(--blue); }
-    .car-btn.prev { left: -.4rem; } .car-btn.next { right: -.4rem; }
+    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: var(--blue); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
+    .car-btn:hover { background: var(--blue-dk); }
+    .car-btn.prev { left: .7rem; } .car-btn.next { right: .7rem; }
     .car-dots { display: flex; justify-content: center; gap: .55rem; margin-top: .8rem; }
     .car-dots button { width: .8rem; height: .8rem; border-radius: 50%; border: 0; padding: 0; background: #c9cedb; cursor: pointer; }
     .car-dots button.on { background: var(--blue); }
@@ -311,7 +311,7 @@
       .award-banner { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
       .pcard { grid-template-columns: 1fr; }
-      .car-btn.prev { left: 0; } .car-btn.next { right: 0; }
+
     }
     @media (max-width: 560px) {
       .carousel-main { padding-inline: 2.7rem; }
