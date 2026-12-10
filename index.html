@@ -231,7 +231,7 @@
     #skills { padding-block: clamp(.8rem, 2vw, 1.4rem); }
     /* ---------------- PROJECTS ---------------- */
     .pcard { background: var(--white); box-shadow: var(--card-sh); margin-top: 2.2rem; padding: clamp(1.4rem, 3vw, 2.4rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.4rem, 3vw, 2.8rem); align-items: start; }
-    .pcar { position: relative; align-self: center; }
+    .pcar { position: relative; align-self: center; padding: 0 3.2rem; }
     .pname-wrap { border-left: 6px solid var(--blue); padding-left: 1.15rem; }
     .pname { font-family: var(--font-head); font-weight: 800; color: var(--blue); font-size: clamp(1.4rem, 3vw, 1.95rem); }
     .prole { font-family: var(--font-head); font-weight: 700; color: var(--ink); margin: .35rem 0 0; }
@@ -243,7 +243,7 @@
     .pfigs img { width: 100%; height: clamp(280px, 38vw, 480px); object-fit: contain; display: block; }
     .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: var(--blue); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
     .car-btn:hover { background: var(--blue-dk); }
-    .car-btn.prev { left: .7rem; } .car-btn.next { right: .7rem; }
+    .car-btn.prev { left: 0; } .car-btn.next { right: 0; }
     .car-dots { display: flex; justify-content: center; gap: .55rem; margin-top: .8rem; }
     .car-dots button { width: .8rem; height: .8rem; border-radius: 50%; border: 0; padding: 0; background: #c9cedb; cursor: pointer; }
     .car-dots button.on { background: var(--blue); }
