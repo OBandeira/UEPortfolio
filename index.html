@@ -115,6 +115,7 @@
     #contact::before { background: var(--white); }
     #contact .stitle { color: var(--white); }
     #contact::before { margin-bottom: clamp(1rem, 2.5vw, 1.6rem); }
+    #projects .wrap { max-width: 1340px; }
     #contact .contact-grid { margin: 1.2rem auto 0; max-width: 1200px; gap: 3.5rem; }
     #contact .ccard { padding: .4rem 1rem; }
     #contact .ccard a, #contact .ccard .cval { font-size: .98rem; }
@@ -230,8 +231,8 @@
 
     #skills { padding-block: clamp(.8rem, 2vw, 1.4rem); }
     /* ---------------- PROJECTS ---------------- */
-    .pcard { background: var(--white); box-shadow: var(--card-sh); margin-top: 2.2rem; padding: clamp(1.4rem, 3vw, 2.4rem); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.2rem, 2.4vw, 2.2rem); align-items: start; }
-    .pcar { position: relative; align-self: center; padding: 0 3rem; background: linear-gradient(160deg, #1B2A6B, #0C1340); }
+    .pcard { background: var(--white); box-shadow: var(--card-sh); margin-top: 2.2rem; padding: clamp(1.4rem, 3vw, 2.4rem); display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.2rem, 2.4vw, 2.2rem); align-items: start; }
+    .pcar { position: relative; align-self: center; padding: 0 2.6rem; background: linear-gradient(160deg, #1B2A6B, #0C1340); }
     .pcar.multi .car-btn { top: calc(50% - .9rem); }
     .pname-wrap { border-left: 6px solid var(--blue); padding-left: 1.15rem; }
     .pname { font-family: var(--font-head); font-weight: 800; color: var(--blue); font-size: clamp(1.4rem, 3vw, 1.95rem); }
@@ -241,8 +242,8 @@
     .pfigs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
     .pfigs::-webkit-scrollbar { display: none; }
     .pfigs a { flex: 0 0 100%; scroll-snap-align: start; display: block; }
-    .pfigs img { width: 100%; height: clamp(280px, 38vw, 480px); object-fit: contain; display: block; }
-    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: #fff; color: var(--blue); font-size: 1.6rem; font-weight: 700; line-height: 1; cursor: pointer; padding: 0 0 .15rem; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+    .pfigs img { width: 100%; height: clamp(300px, 44vw, 600px); object-fit: contain; display: block; }
+    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.3rem; height: 2.3rem; border: 0; border-radius: 50%; background: #fff; color: var(--blue); font-size: 1.6rem; font-weight: 700; line-height: 1; cursor: pointer; padding: 0 0 .15rem; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
     .car-btn:hover { background: var(--blue); color: #fff; }
     .car-btn.prev { left: 0; } .car-btn.next { right: 0; }
     .car-dots { display: flex; justify-content: center; gap: .55rem; padding: .8rem 0; }
