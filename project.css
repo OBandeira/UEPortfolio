@@ -168,6 +168,6 @@ footer small { color: var(--muted); font-family: var(--font-head); font-weight: 
 /* hero icon links (outline, no fill) */
 .title-row { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.6rem; }
 .title-row h1 { max-width: none; }
-.hero-social { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; padding: 0; }
-.hero-social svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; transition: stroke .2s, transform .2s; }
+.hero-social { list-style: none; display: flex; flex-wrap: wrap; gap: .8rem; margin: 0; padding: 0; }
+.hero-social svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; transition: stroke .2s, transform .2s; }
 .hero-social a:hover svg { stroke: #8FA0FF; transform: translateY(-2px); }
