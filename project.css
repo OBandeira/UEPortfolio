@@ -21,6 +21,8 @@
   --pad: clamp(1.1rem, 5vw, 4rem);
 }
 
+@media (max-width: 700px) { :root { --card: #FFFFFF; } }  /* pure white cards on phones */
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
