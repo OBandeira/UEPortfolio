@@ -231,22 +231,23 @@
     #skills { padding-block: clamp(.8rem, 2vw, 1.4rem); }
     /* ---------------- PROJECTS ---------------- */
     .pcard { background: var(--white); box-shadow: var(--card-sh); margin-top: 2.2rem; padding: clamp(1.4rem, 3vw, 2.4rem); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.2rem, 2.4vw, 2.2rem); align-items: start; }
-    .pcar { position: relative; align-self: center; padding: 0 2.9rem; }
+    .pcar { position: relative; align-self: center; padding: 0 3rem; background: linear-gradient(160deg, #1B2A6B, #0C1340); }
+    .pcar.multi .car-btn { top: calc(50% - .9rem); }
     .pname-wrap { border-left: 6px solid var(--blue); padding-left: 1.15rem; }
     .pname { font-family: var(--font-head); font-weight: 800; color: var(--blue); font-size: clamp(1.4rem, 3vw, 1.95rem); }
     .prole { font-family: var(--font-head); font-weight: 700; color: var(--ink); margin: .35rem 0 0; }
     .pqa { margin-top: 1.3rem; }
     .pqa p { margin: 0 0 .9rem; color: var(--body); font-size: .96rem; }
-    .pfigs { background: linear-gradient(160deg, #1B2A6B, #0C1340); display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .pfigs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
     .pfigs::-webkit-scrollbar { display: none; }
     .pfigs a { flex: 0 0 100%; scroll-snap-align: start; display: block; }
     .pfigs img { width: 100%; height: clamp(280px, 38vw, 480px); object-fit: contain; display: block; }
-    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: var(--blue); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
-    .car-btn:hover { background: var(--blue-dk); }
+    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: #fff; color: var(--blue); font-size: 1.6rem; font-weight: 700; line-height: 1; cursor: pointer; padding: 0 0 .15rem; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+    .car-btn:hover { background: var(--blue); color: #fff; }
     .car-btn.prev { left: 0; } .car-btn.next { right: 0; }
-    .car-dots { display: flex; justify-content: center; gap: .55rem; margin-top: .8rem; }
-    .car-dots button { width: .8rem; height: .8rem; border-radius: 50%; border: 0; padding: 0; background: #c9cedb; cursor: pointer; }
-    .car-dots button.on { background: var(--blue); }
+    .car-dots { display: flex; justify-content: center; gap: .55rem; padding: .8rem 0; }
+    .car-dots button { width: .8rem; height: .8rem; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.35); cursor: pointer; }
+    .car-dots button.on { background: #fff; }
     .pfoot { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.4rem; }
     .pfoot p { margin: 0; color: var(--ink); }
     .pfoot p a { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--blue); }
@@ -693,6 +694,7 @@
       wrap.appendChild(track);
       var n = track.children.length;
       if (n < 2) return;
+      wrap.classList.add("multi");
       var dots = document.createElement("div");
       dots.className = "car-dots";
       var go = function (i) { track.scrollTo({ left: ((i % n) + n) % n * track.clientWidth, behavior: "smooth" }); };
